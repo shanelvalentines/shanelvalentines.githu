@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Great Question - Valentine's Day for Shanell</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            background-color: #ffb6c1; /* Initial pink background */
+            transition: background-color 0.5s ease;
+            padding: 20px;
+        }
+        
+        /* Pitch black mode */
+        body.pitch-black {
+            background-color: #000000 !important;
+        }
+        
+        body.pitch-black .container {
+            background-color: rgba(20, 20, 20, 0.9);
+            color: #ffffff;
+        }
+        
+        body.pitch-black .question-box {
+            background-color: #222222;
+            border-color: #444444;
+            color: #ffffff;
+        }
+        
+        body.pitch-black .question-box h1 {
+            color: #ffffff;
+        }
+        
+        body.pitch-black .website-name h1 {
+            color: #666666;
+        }
+        
+        body.pitch-black .name-highlight {
+            color: #ff4d4d;
+        }
+        
+        body.pitch-black .warning-message {
+            background-color: #222222;
+            border-color: #444444;
+            color: #ff4d4d;
+        }
+        
+        /* Website Name: A Great Question */
+        .website-name {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .website-name h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 0;
+            animation: nameGlow 3s infinite alternate;
+        }
+        
+        @keyframes nameGlow {
+            0% { text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.3); }
+            50% { text-shadow: 0 0 15px #ff1493, 0 0 25px #ff1493, 0 0 35px #ff1493; }
+            100% { text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.3); }
+        }
+        
+        /* Background color cycling */
+        @keyframes bgCycle {
+            0% { background-color: #ff4d4d; } /* Red */
+            20% { background-color: #ffb6c1; } /* Pink */
+            40% { background-color: #9370db; } /* Purple */
+            60% { background-color: #c71585; } /* Dark Pink */
+            80% { background-color: #ffc0cb; } /* Light Pink */
+            100% { background-color: #ff4d4d; } /* Back to Red */
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 80px; /* Space for website name */
+            transition: all 0.5s ease;
+        }
+        
+        /* Initial screen */
+        .initial-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .question-box {
+            background-color: #fff0f5;
+            border: 3px dashed #ff69b4;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+            position: relative;
+            z-index: 3;
+            transition: all 0.5s ease;
+        }
+        
+        .question-box h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .name-highlight {
+            color: #ff0000;
+            text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.3);
+            animation: nameGlow 2s infinite alternate;
+        }
+        
+        @keyframes nameGlow {
+            from { text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.3); }
+            to { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 2px 2px 4px rgba(255, 0, 0, 0.5); }
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            min-width: 180px;
+        }
+        
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+            z-index: 4;
+        }
+        
+        .btn-no {
+            background-color: #f44336;
+            color: white;
+            z-index: 5;
+            transition: all 0.5s ease;
+        }
+        
+        .btn-yes:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        /* Initial buttons */
+        .initial-buttons .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+        }
+        
+        /* Message when trying to press NO */
+        .no-message {
+            position: absolute;
+            background-color: #fff0f5;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            padding: 10px 20px;
+            color: #ff1493;
+            font-weight: 600;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            z-index: 6;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            white-space: nowrap;
+            font-family: 'Dancing Script', cursive;
+            animation: messageFloat 2s ease-in-out;
+        }
+        
+        @keyframes messageFloat {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* Hearts animation */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            font-size: 20px;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Celebration screen */
+        .celebration-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .celebration-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff1493;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: bounce 1s infinite alternate;
+            position: relative;
+            z-index: 3;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        
+        /* Letter */
+        .letter-container {
+            background-color: #fffaf0;
+            border: 2px solid #ffb6c1;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 3;
+        }
+        
+        .letter-container:hover {
+            transform: scale(1.02);
+        }
+        
+        .letter-closed {
+            text-align: center;
+        }
+        
+        .letter-open {
+            display: none;
+            text-align: left;
+        }
+        
+        .letter-open h3 {
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+        }
+        
+        .letter-open p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        /* Warning message for NO button */
+        .warning-message {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 25px;
+            color: #d32f2f;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: none;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);
+            position: relative;
+            z-index: 3;
+            transition: all 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3); }
+            50% { transform: scale(1.03); box-shadow: 0 6px 15px rgba(244, 67, 54, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3); }
+        }
+        
+        /* HUGE Teddy bear behind the box */
+        .teddy-bear-behind {
+            position: absolute;
+            font-size: 25rem;
+            color: #8b4513;
+            opacity: 0.4;
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            filter: blur(0.5px);
+        }
+        
+        /* Additional teddy bears around the main one */
+        .teddy-bear-surround {
+            position: absolute;
+            font-size: 8rem;
+            color: #a0522d;
+            opacity: 0.3;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .teddy-1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .teddy-2 {
+            top: 10%;
+            right: 5%;
+        }
+        
+        .teddy-3 {
+            bottom: 10%;
+            left: 15%;
+        }
+        
+        .teddy-4 {
+            bottom: 15%;
+            right: 10%;
+        }
+        
+        /* Cats */
+        .cats {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .cat {
+            font-size: 3rem;
+            color: #ff69b4;
+        }
+        
+        /* S+S Logo */
+        .logo {
+            display: none;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff1493;
+            font-weight: bold;
+            z-index: 3;
+        }
+        
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            z-index: 3;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Confetti */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.8;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .website-name h1 {
+                font-size: 2.8rem;
+            }
+            
+            .container {
+                padding: 20px;
+                min-height: 450px;
+                margin-top: 60px;
+            }
+            
+            .question-box h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.2rem;
+                min-width: 150px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .celebration-text {
+                font-size: 2.8rem;
+            }
+            
+            .teddy-bear-behind {
+                font-size: 18rem;
+            }
+            
+            .teddy-bear-surround {
+                font-size: 6rem;
+            }
+            
+            .cat {
+                font-size: 2.5rem;
+            }
+            
+            .letter-container {
+                padding: 20px;
+            }
+            
+            .letter-open h3 {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .warning-message {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+            
+            .no-message {
+                font-size: 1.1rem;
+                top: -50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .website-name h1 {
+                font-size: 2.2rem;
+            }
+            
+            .question-box h1 {
+                font-size: 1.8rem;
+            }
+            
+            .celebration-text {
+                font-size: 2.2rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                min-width: auto;
+            }
+            
+            .teddy-bear-behind {
+                font-size: 15rem;
+            }
+            
+            .teddy-bear-surround {
+                font-size: 4rem;
+            }
+            
+            .teddy-1, .teddy-2, .teddy-3, .teddy-4 {
+                display: none;
+            }
+            
+            .cat {
+                font-size: 2rem;
+            }
+            
+            .warning-message {
+                font-size: 1rem;
+                padding: 10px;
+            }
+            
+            .no-message {
+                font-size: 1rem;
+                top: -45px;
+                white-space: normal;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background color cycling is handled by JavaScript -->
+    
+    <!-- Website Name: A Great Question -->
+    <div class="website-name">
+        <h1>A Great Question</h1>
+    </div>
+    
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <!-- HUGE Teddy bear behind the box -->
+        <div class="teddy-bear-behind">🧸</div>
+        
+        <!-- Additional teddy bears around the edges -->
+        <div class="teddy-bear-surround teddy-1">🧸</div>
+        <div class="teddy-bear-surround teddy-2">🧸</div>
+        <div class="teddy-bear-surround teddy-3">🧸</div>
+        <div class="teddy-bear-surround teddy-4">🧸</div>
+        
+        <!-- Initial Screen -->
+        <div class="initial-screen" id="initialScreen">
+            <div class="cats">
+                <div class="cat">🐱</div>
+                <div class="cat">🐈</div>
+                <div class="cat">😺</div>
+            </div>
+            
+            <div class="question-box">
+                <h1>I have a question for <span class="name-highlight">Shanell</span>...</h1>
+            </div>
+            
+            <div class="buttons-container initial-buttons">
+                <button class="btn btn-yes" id="initialYes">Yesss?</button>
+                <button class="btn btn-no" id="initialNo">IDC</button>
+            </div>
+        </div>
+        
+        <!-- Main Question Screen (Hidden initially) -->
+        <div class="main-screen" id="mainScreen" style="display: none;">
+            <div class="cats">
+                <div class="cat">🐱</div>
+                <div class="cat">🐈</div>
+                <div class="cat">😺</div>
+            </div>
+            
+            <div class="question-box">
+                <h1>Will you be my Valentine, <span class="name-highlight">Shanell</span>?</h1>
+            </div>
+            
+            <div class="buttons-container" id="mainButtonsContainer">
+                <button class="btn btn-yes" id="yesButton">YESSS DUHH 😊💕</button>
+                <button class="btn btn-no" id="noButton">NO</button>
+                <!-- Message that appears when trying to click NO -->
+                <div class="no-message" id="noMessage"></div>
+            </div>
+            
+            <!-- Warning message when trying to click NO -->
+            <div class="warning-message" id="warningMessage">You can't press no, try YESSS DUHH instead! ❤️</div>
+        </div>
+        
+        <!-- Celebration Screen (Hidden initially) -->
+        <div class="celebration-screen" id="celebrationScreen">
+            <div class="logo">S+S</div>
+            
+            <div class="celebration-text" id="celebrationText">YAYY I love youu <span class="name-highlight">Shanell</span>!</div>
+            
+            <div class="letter-container" id="letterContainer">
+                <div class="letter-closed" id="letterClosed">
+                    <i class="fas fa-envelope" style="font-size: 3rem; color: #ff1493;"></i>
+                    <p style="margin-top: 10px; font-weight: 600; color: #ff1493;">Click to open the letter</p>
+                </div>
+                <div class="letter-open" id="letterOpen">
+                    <h3>My Dearest <span class="name-highlight">Shanell</span>,</h3>
+                    <p>
+                        I love you so so so so much more than anything in this world! 💖<br><br>
+                        You are the most amazing person I've ever met, and I'm so incredibly grateful to have you in my life. 
+                        Every moment with you is special, and you make my world brighter just by being in it.<br><br>
+                        You mean everything to me, and I can't imagine my life without you. Thank you for being you, 
+                        for your beautiful smile, your kind heart, and for all the joy you bring into my life.<br><br>
+                        Forever yours, with all my love. 💕
+                    </p>
+                </div>
+            </div>
+            
+            <div class="cats">
+                <div class="cat">🐱</div>
+                <div class="cat">🐈</div>
+                <div class="cat">😺</div>
+                <div class="cat">😸</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <div class="footer">Made by Shand</div>
+    
+    <script>
+        // DOM Elements
+        const body = document.body;
+        const initialScreen = document.getElementById('initialScreen');
+        const mainScreen = document.getElementById('mainScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const initialYesBtn = document.getElementById('initialYes');
+        const initialNoBtn = document.getElementById('initialNo');
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const letterContainer = document.getElementById('letterContainer');
+        const letterClosed = document.getElementById('letterClosed');
+        const letterOpen = document.getElementById('letterOpen');
+        const celebrationText = document.getElementById('celebrationText');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const warningMessage = document.getElementById('warningMessage');
+        const noMessage = document.getElementById('noMessage');
+        const mainButtonsContainer = document.getElementById('mainButtonsContainer');
+        
+        // Background colors for cycling
+        const bgColors = ['#ff4d4d', '#ffb6c1', '#9370db', '#c71585', '#ffc0cb'];
+        let bgIndex = 0;
+        let bgInterval;
+        let isPitchBlack = false;
+        
+        // Variables for NO button behavior
+        let noClickCount = 0;
+        const noMessages = [
+            "Are you sure? ❤️",
+            "Think again... 💕",
+            "Why not? 🥺",
+            "Please reconsider! 🌹",
+            "But I really like you! 💘",
+            "Give me a chance! 😊",
+            "You know you want to say YESSS! 😉"
+        ];
+        
+        // Variables for YES button growth
+        let yesButtonSize = 1.4;
+        let yesButtonPadding = 15;
+        
+        // Initialize the page
+        function initPage() {
+            // Start background color cycling
+            bgInterval = setInterval(changeBackgroundColor, 3000);
+            
+            // Create floating hearts
+            createHearts();
+            
+            // Event listeners for initial screen
+            initialYesBtn.addEventListener('click', showMainQuestion);
+            initialNoBtn.addEventListener('click', () => {
+                // When IDC is pressed, make website pitch black
+                makePitchBlack();
+                
+                // After 2 seconds, show the main question anyway
+                setTimeout(() => {
+                    showMainQuestion();
+                    // After showing main question, return to normal after 3 more seconds
+                    setTimeout(() => {
+                        returnToNormal();
+                    }, 3000);
+                }, 2000);
+            });
+            
+            // Event listeners for main screen
+            yesButton.addEventListener('click', celebrate);
+            
+            // When NO button is clicked
+            noButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Show message
+                showNoMessage();
+                
+                // Make YES button bigger
+                makeYesButtonBigger();
+                
+                // Move NO button to a new position (switching sides with YES)
+                switchButtonPositions();
+                
+                // Show warning message
+                showWarningMessage();
+            });
+            
+            // Event listener for the letter
+            letterContainer.addEventListener('click', openLetter);
+        }
+        
+        // Make website pitch black
+        function makePitchBlack() {
+            isPitchBlack = true;
+            body.classList.add('pitch-black');
+            
+            // Stop background color cycling
+            clearInterval(bgInterval);
+            
+            // Change text in question box
+            document.querySelector('.question-box h1').innerHTML = 
+                "Okay, that's a bit cold... ❄️<br><span class='name-highlight'>Shanell</span>";
+                
+            // Make IDC button disappear
+            initialNoBtn.style.display = 'none';
+            
+            // Make Yes button text change
+            initialYesBtn.innerHTML = "I was joking! 😅";
+            initialYesBtn.style.backgroundColor = '#2196F3';
+            initialYesBtn.style.fontSize = '1.1rem';
+        }
+        
+        // Return to normal after pitch black
+        function returnToNormal() {
+            isPitchBlack = false;
+            body.classList.remove('pitch-black');
+            
+            // Restart background color cycling
+            bgInterval = setInterval(changeBackgroundColor, 3000);
+            
+            // Reset initial screen if still visible
+            if (initialScreen.style.display !== 'none') {
+                document.querySelector('.question-box h1').innerHTML = 
+                    "I have a question for <span class='name-highlight'>Shanell</span>...";
+                
+                // Reset buttons
+                initialNoBtn.style.display = 'inline-block';
+                initialYesBtn.innerHTML = "Yesss?";
+                initialYesBtn.style.backgroundColor = '#4CAF50';
+                initialYesBtn.style.fontSize = '1.2rem';
+            }
+        }
+        
+        // Change background color (only when not pitch black)
+        function changeBackgroundColor() {
+            if (!isPitchBlack) {
+                body.style.backgroundColor = bgColors[bgIndex];
+                bgIndex = (bgIndex + 1) % bgColors.length;
+            }
+        }
+        
+        // Create floating hearts animation
+        function createHearts() {
+            // Clear any existing hearts
+            heartsContainer.innerHTML = '';
+            
+            // Create 15 hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Random position and size
+                const size = Math.random() * 20 + 15;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Show the main Valentine question
+        function showMainQuestion() {
+            initialScreen.style.display = 'none';
+            mainScreen.style.display = 'flex';
+            
+            // Reset pitch black if active
+            if (isPitchBlack) {
+                returnToNormal();
+            }
+        }
+        
+        // Switch button positions (NO moves to other side)
+        function switchButtonPositions() {
+            // Get current positions
+            const buttonsContainer = document.querySelector('.buttons-container');
+            const buttons = buttonsContainer.querySelectorAll('.btn');
+            const yesBtn = buttons[0];
+            const noBtn = buttons[1];
+            
+            // If NO is on the right, move it to the left, and vice versa
+            if (noClickCount % 2 === 0) {
+                // Move NO to left of YES
+                buttonsContainer.insertBefore(noBtn, yesBtn);
+            } else {
+                // Move NO to right of YES
+                buttonsContainer.appendChild(noBtn);
+            }
+            
+            // Add a bounce effect to NO button
+            noBtn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                noBtn.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        // Show message when trying to click NO
+        function showNoMessage() {
+            // Get message based on click count
+            const messageIndex = noClickCount % noMessages.length;
+            noMessage.textContent = noMessages[messageIndex];
+            
+            // Position message above the NO button
+            const buttonRect = noButton.getBoundingClientRect();
+            const containerRect = mainButtonsContainer.getBoundingClientRect();
+            
+            noMessage.style.left = `${buttonRect.left - containerRect.left + buttonRect.width/2}px`;
+            noMessage.style.top = `-60px`;
+            
+            // Show message with animation
+            noMessage.style.display = 'block';
+            
+            // Hide message after animation completes
+            setTimeout(() => {
+                noMessage.style.display = 'none';
+            }, 2000);
+            
+            // Increase click count
+            noClickCount++;
+        }
+        
+        // Make YES button bigger
+        function makeYesButtonBigger() {
+            yesButtonSize *= 1.1;
+            yesButtonPadding *= 1.1;
+            yesButton.style.fontSize = yesButtonSize + 'rem';
+            yesButton.style.padding = yesButtonPadding + 'px ' + (yesButtonPadding * 1.6) + 'px';
+            
+            // Add bounce effect
+            yesButton.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                yesButton.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        // Show warning message when trying to click NO
+        function showWarningMessage() {
+            warningMessage.style.display = 'block';
+            
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                warningMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Celebration when YES is clicked
+        function celebrate() {
+            mainScreen.style.display = 'none';
+            celebrationScreen.style.display = 'flex';
+            
+            // Show the S+S logo
+            document.querySelector('.logo').style.display = 'block';
+            
+            // Create confetti
+            createConfetti();
+            
+            // Animate the celebration text
+            celebrationText.style.animation = 'bounce 1s infinite alternate';
+            
+            // Show the letter after a short delay
+            setTimeout(() => {
+                letterContainer.style.display = 'block';
+            }, 500);
+        }
+        
+        // Create confetti animation
+        function createConfetti() {
+            // Clear any existing confetti
+            confettiContainer.innerHTML = '';
+            
+            // Create 150 confetti pieces
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random color
+                const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff1493'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.backgroundColor = color;
+                
+                // Random position
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                
+                // Random animation
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 2;
+                
+                confetti.style.animation = `float ${duration}s ease-in-out ${delay}s forwards`;
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remove confetti after animation completes
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Open the letter
+        function openLetter() {
+            letterClosed.style.display = 'none';
+            letterOpen.style.display = 'block';
+            
+            // Create more hearts when the letter is opened
+            createHearts();
+        }
+        
+        // Initialize the page when loaded
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
